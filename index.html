@@ -158,13 +158,6 @@
     .btn-primary:hover { background: #C03524; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(217, 62, 43, 0.3); }
     .btn-primary:active { transform: translateY(0); }
 
-    .btn-secondary {
-      background: transparent;
-      color: var(--ink);
-      border: 1px solid var(--ink-muted);
-    }
-    .btn-secondary:hover { border-color: var(--ink); background: var(--paper-dark); }
-
     .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
     /* Novel Preview Panel */
@@ -277,10 +270,10 @@
     .feature-card h3 { font-size: 20px; margin-bottom: 10px; }
     .feature-card p { color: var(--ink-muted); font-size: 15px; line-height: 1.7; }
 
-    /* Download Section - the tool */
+    /* Download Section - simplified */
     .download-section {
       padding: 100px 24px;
-      max-width: 800px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
@@ -337,54 +330,25 @@
 
     .form-help { font-size: 13px; color: rgba(255,255,255,0.35); margin-top: 6px; }
 
-    .download-actions { display: flex; gap: 16px; margin-top: 8px; flex-wrap: wrap; }
-    .btn-light {
-      background: var(--paper);
-      color: var(--ink);
+    .download-action {
+      margin-top: 8px;
     }
-    .btn-light:hover { background: var(--paper-dark); }
-    .btn-outline-light {
-      background: transparent;
-      color: var(--paper);
-      border: 1px solid rgba(255,255,255,0.2);
-    }
-    .btn-outline-light:hover { border-color: var(--gold); background: rgba(201, 168, 76, 0.1); }
+    .btn-primary { width: 100%; justify-content: center; }
 
-    /* Terminal Output Preview */
-    .terminal-preview {
-      margin-top: 32px;
-      padding: 24px;
-      background: rgba(0,0,0,0.4);
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.06);
-      font-family: 'JetBrains Mono', 'Fira Code', monospace;
-      font-size: 13px;
-      line-height: 1.6;
-      color: #E8E8E8;
-      overflow-x: auto;
-      position: relative;
-      z-index: 1;
-    }
-    .terminal-line { margin: 4px 0; }
-    .term-prompt { color: var(--jade); }
-    .term-success { color: var(--gold); }
-    .term-info { color: #8AB4F8; }
-    .term-muted { color: rgba(255,255,255,0.4); }
-
-    /* GitHub Actions Badge */
-    .ci-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .download-note {
       margin-top: 24px;
-      padding: 10px 16px;
+      padding: 20px;
       background: rgba(255,255,255,0.04);
       border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 8px;
-      font-size: 13px;
-      color: rgba(255,255,255,0.6);
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.7);
     }
-    .ci-badge svg { width: 16px; height: 16px; }
+    .download-note strong { color: var(--gold); display: block; margin-bottom: 8px; font-family: 'DM Serif Display', serif; font-size: 16px; }
+    .download-note ol { margin-left: 20px; color: rgba(255,255,255,0.6); }
+    .download-note li { margin-bottom: 6px; }
+    .download-note code { background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--gold); }
 
     /* Footer */
     .footer {
@@ -464,10 +428,9 @@
     <div class="hero-content">
       <span class="hero-badge">TomatoMTL Downloader</span>
       <h1 id="hero-title">Download <em>your</em> novels</h1>
-      <p class="hero-lead">A clean, reading-first interface for downloading Chinese web novels from TomatoMTL. Paste your cookies, enter a novel URL, get chapters as text files. No bloat, no tracking.</p>
+      <p class="hero-lead">A clean, reading-first interface for downloading Chinese web novels from TomatoMTL. Enter a novel URL, choose chapters, get a .txt file. No bloat, no tracking.</p>
       <div class="hero-actions">
         <a href="#download" class="btn btn-primary">Start Downloading</a>
-        <a href="https://github.com/hanshu1202/Tomato-Novel-Downloader" target="_blank" rel="noopener" class="btn btn-secondary">View on GitHub</a>
       </div>
     </div>
 
@@ -553,8 +516,8 @@
     <div class="container">
       <div class="download-card">
         <div class="download-header">
-          <h2 id="download-title">Trigger a Download</h2>
-          <p>Fill in the details below, then run the workflow on GitHub. Your novel will be ready as a downloadable artifact.</p>
+          <h2 id="download-title">Start a Download</h2>
+          <p>Fill in the details, click the button, then grab your .txt from the GitHub Actions run.</p>
         </div>
 
         <form class="download-form" id="downloadForm">
@@ -576,20 +539,22 @@
             </div>
           </div>
 
-          <div class="download-actions">
-            <button type="button" class="btn btn-light" onclick="copyWorkflowUrl()">Copy Workflow URL</button>
-            <a href="https://github.com/hanshu1202/Tomato-Novel-Downloader/actions/workflows/download_novel.yml" target="_blank" rel="noopener" class="btn btn-outline-light">Open GitHub Actions</a>
+          <div class="download-action">
+            <a href="https://github.com/hanshu1202/Tomato-Novel-Downloader/actions/workflows/download_novel.yml" target="_blank" rel="noopener" class="btn btn-primary">
+              Open GitHub Actions → Run Workflow
+            </a>
           </div>
 
-          <div class="terminal-preview" aria-label="Example terminal output">
-            <div class="terminal-line"><span class="term-prompt">$</span> gh workflow run download_novel.yml -f novel_url="<span class="term-info">https://tomatomtl.com/book/7528360449612467262/</span>" -f start_chapter="<span class="term-info">1</span>" -f end_chapter="<span class="term-info">50</span>"</div>
-            <div class="terminal-line"><span class="term-success">✓</span> Workflow triggered. Check the Actions tab for progress.</div>
-            <div class="terminal-line"><span class="term-muted"># Artifacts will contain: novel.txt + browser recordings (.webm)</span></div>
-          </div>
-
-          <div class="ci-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/><circle cx="12" cy="12" r="10"/></svg>
-            Runs on GitHub Actions • Free for public repos • 7-day artifact retention
+          <div class="download-note">
+            <strong>How it works</strong>
+            <ol>
+              <li>Click the button above → opens the GitHub Actions workflow page</li>
+              <li>Click <code>Run workflow</code> (top right), paste your values, click <code>Run workflow</code></li>
+              <li>Wait 2–5 minutes for the run to complete (green checkmark)</li>
+              <li>Click the run → scroll to <strong>Artifacts</strong> → download <code>downloaded-novel</code></li>
+              <li>Unzip → you get <code>.txt</code> file with your chapters</li>
+            </ol>
+            <p style="margin-top: 12px; font-size: 13px; color: rgba(255,255,255,0.45);">Your cookies are already stored as a GitHub Secret (<code>TOMATO_COOKIES</code>) — no need to paste them each time.</p>
           </div>
         </form>
       </div>
@@ -639,36 +604,6 @@
     </div  </footer>
 
   <script>
-    // Copy workflow URL with parameters
-    function copyWorkflowUrl() {
-      const baseUrl = 'https://github.com/hanshu1202/Tomato-Novel-Downloader/actions/workflows/download_novel.yml';
-      const novelUrl = document.getElementById('novelUrl').value.trim();
-      const startChapter = document.getElementById('startChapter').value.trim();
-      const endChapter = document.getElementById('endChapter').value.trim();
-
-      if (!novelUrl) {
-        alert('Please enter a novel URL first.');
-        return;
-      }
-
-      let url = baseUrl + '?ref=main';
-      // Note: GitHub Actions workflow_dispatch doesn't support URL params for inputs
-      // This copies the base workflow URL; user fills in the form on GitHub
-
-      navigator.clipboard.writeText(baseUrl).then(() => {
-        const btn = event.target;
-        const original = btn.textContent;
-        btn.textContent = 'Copied!';
-        btn.style.background = 'var(--jade)';
-        btn.style.color = 'var(--ink)';
-        setTimeout(() => {
-          btn.textContent = original;
-          btn.style.background = '';
-          btn.style.color = '';
-        }, 2000);
-      });
-    }
-
     // Smooth scroll for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
