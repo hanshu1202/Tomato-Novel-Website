@@ -176,6 +176,7 @@
     }
     .hero-cta:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: var(--shadow); }
     .hero-cta:active { transform: translateY(0); }
+    .hero-cta.full { width: 100%; justify-content: center; }
 
     @media (prefers-reduced-motion: reduce) {
       .hero-cta:hover { transform: none; }
@@ -384,6 +385,39 @@
       color: var(--gold);
     }
 
+    /* Status elements */
+    .download-status {
+      display: none;
+      padding: 16px 20px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+    .download-status.status-success {
+      background: rgba(62, 184, 158, 0.15);
+      border: 1px solid var(--jade);
+      color: var(--jade);
+    }
+    .download-status.status-error {
+      background: rgba(232, 108, 74, 0.15);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .download-status.status-info {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--fg);
+    }
+
+    .run-info {
+      display: none;
+      margin-top: 24px;
+      padding: 20px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
     /* Footer */
     .footer {
       padding: 72px 24px 36px;
@@ -543,7 +577,7 @@
       <div class="download-card">
         <div class="download-header">
           <h2 id="download-title">Start a Download</h2>
-          <p>Fill in the details, click the button, then grab your .txt from the GitHub Actions run.</p>
+          <p>Fill in the details, click the button, get your .zip directly from this page. No GitHub login needed.</p>
         </div>
 
         <form class="download-form" id="downloadForm">
@@ -572,23 +606,23 @@
             </button>
           </div>
 
-          <div id="downloadStatus" class="download-status" style="display:none;"></div>
+          <div id="downloadStatus" class="download-status"></div>
 
           <div class="download-note" id="downloadNote">
             <strong>How it works</strong>
             <ol>
               <li>Enter the novel URL and chapter range above</li>
               <li>Click <strong>Start Download</strong> — triggers GitHub Actions via Netlify function</li>
-              <li>Wait 2–5 minutes for the run to complete</li>
-              <li>Check the <strong>Status</strong> section below for progress and download link</li>
+              <li>Wait 2–5 minutes while we fetch and package the chapters</li>
+              <li>Get a direct <strong>.zip download link</strong> right here — no GitHub login needed</li>
             </ol>
             <p style="margin-top: 14px; font-size: 13px; color: var(--fg-subtle);">Your cookies are stored as GitHub Secrets — no need to paste them each time.</p>
           </div>
 
-          <div id="runInfo" class="run-info" style="display:none;">
+          <div id="runInfo" class="run-info">
             <h4 style="color: var(--fg); margin-bottom: 12px; font-family: 'Literata', serif; font-size: 18px;">Run Status</h4>
             <div id="runDetails"></div>
-            <div id="artifactLink" style="display:none; margin-top: 16px;"></div>
+            <div id="directDownload" style="display:none;"></div>
           </div>
         </form>
       </div>
@@ -601,7 +635,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <p class="logo">Tomato<span>DL</span></p>
-          <p>A reading-first downloader for TomatoMTL. Built with Playwright, deployed on GitHub Actions. For personal use only — respect creators and rate limits.</p>
+          <p>A reading-first downloader for TomatoMTL. Built with Playwright, deployed on GitHub Actions + Netlify. For personal use only — respect creators and rate limits.</p>
         </div>
         <nav class="footer-col" aria-label="Project">
           <h4>Project</h4>
@@ -664,7 +698,7 @@
     const downloadNote = document.getElementById('downloadNote');
     const runInfo = document.getElementById('runInfo');
     const runDetails = document.getElementById('runDetails');
-    const artifactLink = document.getElementById('artifactLink');
+    const directDownload = document.getElementById('directDownload');
 
     // Helper to show status messages
     function showStatus(element, message, type = 'info') {
@@ -679,79 +713,83 @@
       element.className = 'download-status';
     }
 
-    // Poll GitHub Actions for run completion
-    async function pollRunStatus(runUrl, token) {
-      const maxAttempts = 60; // 5 minutes max (5s intervals)
-      let attempts = 0;
+    let pollInterval = null;
+    let currentRunId = null;
 
-      while (attempts < maxAttempts) {
-        try {
-          const response = await fetch(runUrl, {
-            headers: {
-              'Accept': 'application/vnd.github+json',
-              'Authorization': `Bearer ${token}`,
-              'X-GitHub-Api-Version': '2022-11-28',
-            },
-          });
+    function stopPolling() {
+      if (pollInterval) {
+        clearInterval(pollInterval);
+        pollInterval = null;
+      }
+    }
 
-          if (!response.ok) {
-            throw new Error(`GitHub API error: ${response.status}`);
-          }
+    async function checkStatus(runId) {
+      try {
+        const response = await fetch(`/.netlify/functions/trigger-download/status?run_id=${runId}`, {
+          headers: {
+            'Authorization': `Bearer ${WEBHOOK_SECRET}`,
+          },
+        });
 
-          const run = await response.json();
-          const { conclusion, html_url, artifacts_url } = run;
-
-          // Update status display
-          runDetails.innerHTML = `
-            <p style="color: var(--fg-muted); margin-bottom: 8px;">Run: <a href="${html_url}" target="_blank" style="color: var(--accent);">${html_url}</a></p>
-            <p style="color: var(--fg);">Status: <strong style="color: ${conclusion === 'success' ? 'var(--jade)' : conclusion === 'failure' ? 'var(--accent)' : 'var(--gold)'}">${conclusion || 'in_progress'}</strong></p>
-          `;
-
-          if (conclusion === 'success') {
-            // Fetch artifacts
-            try {
-              const artResponse = await fetch(artifacts_url, {
-                headers: {
-                  'Accept': 'application/vnd.github+json',
-                  'Authorization': `Bearer ${token}`,
-                  'X-GitHub-Api-Version': '2022-11-28',
-                },
-              });
-              if (artResponse.ok) {
-                const artData = await artResponse.json();
-                const novelArtifact = artData.artifacts.find(a => a.name === 'downloaded-novel');
-                if (novelArtifact) {
-                  artifactLink.style.display = 'block';
-                  artifactLink.innerHTML = `
-                    <a href="${novelArtifact.archive_download_url}" target="_blank" class="hero-cta full" style="width: auto; display: inline-flex;">
-                      Download Novel (.txt)
-                    </a>
-                    <p style="margin-top: 8px; font-size: 13px; color: var(--fg-subtle);">Artifact expires in ${novelArtifact.expires_at ? new Date(novelArtifact.expires_at).toLocaleDateString() : '7 days'}</p>
-                  `;
-                }
-              }
-            } catch (e) {
-              console.warn('Could not fetch artifacts:', e);
-            }
-            return true;
-          } else if (conclusion === 'failure' || conclusion === 'cancelled') {
-            runDetails.innerHTML += `<p style="color: var(--accent); margin-top: 8px;">Run failed. Check the GitHub Actions logs for details.</p>`;
-            return false;
-          }
-        } catch (err) {
-          console.warn('Polling error:', err);
+        if (!response.ok) {
+          throw new Error(`Status check failed: ${response.status}`);
         }
 
-        attempts++;
-        await new Promise(r => setTimeout(r, 5000)); // Wait 5 seconds
-      }
+        const result = await response.json();
 
-      runDetails.innerHTML += `<p style="color: var(--gold); margin-top: 8px;">Polling timed out. Check the GitHub Actions page manually.</p>`;
-      return false;
+        if (result.status === 'completed') {
+          stopPolling();
+          showStatus(downloadStatus, `
+            <strong>✓ Download ready!</strong>
+            <p style="margin-top: 8px; color: var(--fg-muted);">Your novel is ready to download.</p>
+          `, 'success');
+          runDetails.innerHTML = `
+            <p style="color: var(--fg); margin-bottom: 12px;">Status: <strong style="color: var(--jade)">completed</strong></p>
+          `;
+          if (directDownload) {
+            directDownload.style.display = 'block';
+            directDownload.innerHTML = `
+              <a href="/.netlify/functions/trigger-download/download?run_id=${runId}" class="hero-cta full" style="width: auto; display: inline-flex;">
+                Download Novel (.zip)
+              </a>
+              <p style="margin-top: 8px; font-size: 13px; color: var(--fg-subtle);">${result.filename || 'novel.zip'}</p>
+            `;
+          }
+        } else if (result.status === 'failed') {
+          stopPolling();
+          showStatus(downloadStatus, `
+            <strong>✗ Download failed</strong>
+            <p style="margin-top: 8px; color: var(--fg-muted);">${result.error || 'Unknown error'}</p>
+          `, 'error');
+          runDetails.innerHTML = `
+            <p style="color: var(--accent); margin-bottom: 8px;">Status: <strong>failed</strong></p>
+            <p style="color: var(--fg-muted); font-size: 13px;">${result.error || 'Unknown error'}</p>
+          `;
+          if (result.run_url) {
+            runDetails.innerHTML += `
+              <p style="margin-top: 12px;">
+                <a href="${result.run_url}" target="_blank" class="hero-cta" style="width: auto; display: inline-flex; font-size: 14px; padding: 10px 20px;">
+                  View Run on GitHub
+                </a>
+              </p>
+            `;
+          }
+        } else {
+          // Still running
+          runDetails.innerHTML = `
+            <p style="color: var(--fg-muted); margin-bottom: 8px;">Status: <strong style="color: var(--gold)">running</strong></p>
+            <p style="color: var(--fg-subtle); font-size: 13px;">${result.progress || 'Workflow in progress...'}</p>
+          `;
+        }
+      } catch (err) {
+        console.warn('Status check error:', err);
+        // Don't stop polling on transient errors
+      }
     }
 
     downloadForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      stopPolling(); // Stop any existing polling
 
       const novelUrl = document.getElementById('novelUrl').value.trim();
       const startChapter = document.getElementById('startChapter').value.trim();
@@ -774,17 +812,17 @@
       hideStatus(downloadStatus);
       downloadNote.style.display = 'none';
       runInfo.style.display = 'none';
-      artifactLink.style.display = 'none';
+      if (directDownload) directDownload.style.display = 'none';
       runDetails.innerHTML = '';
-      artifactLink.innerHTML = '';
+      if (directDownload) directDownload.innerHTML = '';
 
       try {
         // Call Netlify function to trigger workflow
-        const response = await fetch('/api/trigger-download', {
+        const response = await fetch('/.netlify/functions/trigger-download/trigger', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${WEBHOOK_SECRET}`, // Set this in Netlify env vars
+            'Authorization': `Bearer ${WEBHOOK_SECRET}`,
           },
           body: JSON.stringify({
             novel_url: novelUrl,
@@ -800,31 +838,22 @@
         }
 
         // Success - workflow triggered
+        currentRunId = result.run_id;
         showStatus(downloadStatus, `
           <strong>✓ ${result.message}</strong>
-          <p style="margin-top: 8px; color: var(--fg-muted);">Workflow triggered. Polling for completion...</p>
+          <p style="margin-top: 8px; color: var(--fg-muted);">Waiting for completion (2–5 minutes)...</p>
         `, 'success');
 
         runInfo.style.display = 'block';
         runDetails.innerHTML = `
-          <p style="color: var(--fg-muted); margin-bottom: 8px;">Run: <a href="${result.run_url}" target="_blank" style="color: var(--accent);">${result.run_url}</a></p>
-          <p style="color: var(--gold);">Status: <strong>in_progress</strong></p>
+          <p style="color: var(--fg-muted); margin-bottom: 8px;">Run ID: <code style="color: var(--fg);">${currentRunId}</code></p>
+          <p style="color: var(--gold);">Status: <strong>starting...</strong></p>
         `;
 
-        // Start polling for completion
-        // Note: We need a GitHub token with repo access for polling
-        // For now, just show the run URL and let user check manually
-        runDetails.innerHTML += `
-          <p style="margin-top: 12px; color: var(--fg-muted);">
-            <a href="${result.run_url}" target="_blank" class="hero-cta" style="width: auto; display: inline-flex; font-size: 14px; padding: 10px 20px;">
-              View Run on GitHub
-            </a>
-          </p>
-          <p style="margin-top: 8px; font-size: 13px; color: var(--fg-subtle);">
-            The run will complete in 2–5 minutes. Refresh the Actions page to see progress.
-            Once done, download the <code>downloaded-novel</code> artifact.
-          </p>
-        `;
+        // Start polling
+        pollInterval = setInterval(() => checkStatus(currentRunId), 10000); // Check every 10s
+        // Initial check after 15s
+        setTimeout(() => checkStatus(currentRunId), 15000);
 
       } catch (err) {
         console.error('Download error:', err);
