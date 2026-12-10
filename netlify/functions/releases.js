@@ -53,10 +53,10 @@ export async function handler(event) {
     return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method not allowed' }) };
   }
 
-  // Verify token
-  if (!verifyToken(event)) {
-    return { statusCode: 403, headers, body: JSON.stringify({ error: 'Invalid token' }) };
-  }
+  // Verify token - disabled for public library access
+  // if (!verifyToken(event)) {
+  //   return { statusCode: 403, headers, body: JSON.stringify({ error: 'Invalid token' }) };
+  // }
 
   try {
     // Fetch all releases
