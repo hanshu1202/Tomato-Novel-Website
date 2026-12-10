@@ -4,57 +4,72 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Tomato Novel Downloader — Download Chinese web novels from TomatoMTL. Clean, fast, reading-first.">
-  <title>Tomato Novel Downloader</title>
+  <meta name="theme-color" content="#0d0f12">
+  <title>Tomato Novel Downloader · by Cracked Player</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0B0D12;
-      --bg-elevated: #12161D;
-      --bg-card: #161B23;
-      --fg: #E8EBF0;
-      --fg-muted: #8B95A3;
-      --fg-subtle: #5A6472;
-      --accent: #E86C4A;
-      --accent-hover: #F08565;
-      --accent-soft: rgba(232, 108, 74, 0.12);
-      --gold: #D4A843;
-      --gold-strong: #E0B85A;
-      --jade: #3EB89E;
-      --border: rgba(255,255,255,0.06);
-      --border-strong: rgba(255,255,255,0.12);
-      --focus: #E86C4A;
-      --shadow: 0 20px 50px -15px rgba(0,0,0,0.5);
-      --shadow-sm: 0 8px 24px -8px rgba(0,0,0,0.4);
-      --radius: 14px;
+      --bg: #0d0f12;
+      --bg-elevated: #15181c;
+      --bg-card: #1e2227;
+      --bg-input: #292e34;
+      --fg: #e8eaed;
+      --fg-muted: #9aa0a6;
+      --fg-subtle: #6b7280;
+      --accent: #ff8c69;
+      --accent-hover: #ffa88a;
+      --accent-soft: rgba(255, 140, 105, 0.12);
+      --blue: #8ab4f8;
+      --blue-soft: rgba(138, 180, 248, 0.12);
+      --green: #81c995;
+      --green-soft: rgba(129, 201, 149, 0.12);
+      --yellow: #fdd663;
+      --yellow-soft: rgba(253, 214, 99, 0.12);
+      --red: #f28b82;
+      --red-soft: rgba(242, 139, 130, 0.12);
+      --border: rgba(255, 255, 255, 0.06);
+      --border-strong: rgba(255, 255, 255, 0.12);
+      --shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.5);
+      --shadow-sm: 0 8px 24px -8px rgba(0, 0, 0, 0.4);
+      --radius: 16px;
       --radius-sm: 10px;
+      --radius-lg: 24px;
+      --sans: "Roboto Flex", "Google Sans", Roboto, system-ui, sans-serif;
+      --mono: "Roboto Mono", ui-monospace, monospace;
     }
 
     @media (prefers-color-scheme: light) {
       :root {
-        --bg: #F8F9FA;
-        --bg-elevated: #FFFFFF;
-        --bg-card: #F1F3F5;
-        --fg: #1A1D21;
-        --fg-muted: #5C6370;
-        --fg-subtle: #8E95A3;
-        --accent: #C84B2E;
-        --accent-hover: #B03E26;
-        --accent-soft: rgba(200, 75, 46, 0.1);
-        --gold: #B88E2E;
-        --gold-strong: #A07A26;
-        --jade: #2D9A82;
-        --border: rgba(0,0,0,0.08);
-        --border-strong: rgba(0,0,0,0.14);
-        --shadow: 0 20px 50px -15px rgba(0,0,0,0.12);
-        --shadow-sm: 0 8px 24px -8px rgba(0,0,0,0.08);
+        --bg: #f8f9fa;
+        --bg-elevated: #ffffff;
+        --bg-card: #f1f3f5;
+        --bg-input: #e8eaed;
+        --fg: #1a1d21;
+        --fg-muted: #5c6370;
+        --fg-subtle: #8e95a3;
+        --accent: #e86c4a;
+        --accent-hover: #d05a3a;
+        --accent-soft: rgba(232, 108, 74, 0.1);
+        --blue: #4285f4;
+        --blue-soft: rgba(66, 133, 244, 0.1);
+        --green: #34a853;
+        --green-soft: rgba(52, 168, 83, 0.1);
+        --yellow: #fbbc05;
+        --yellow-soft: rgba(251, 188, 5, 0.1);
+        --red: #ea4335;
+        --red-soft: rgba(234, 67, 53, 0.1);
+        --border: rgba(0, 0, 0, 0.08);
+        --border-strong: rgba(0, 0, 0, 0.14);
+        --shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.12);
+        --shadow-sm: 0 8px 24px -8px rgba(0, 0, 0, 0.08);
       }
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -66,808 +81,672 @@
     }
 
     body {
-      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-      font-size: 17px;
-      line-height: 1.75;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
       color: var(--fg);
       background: var(--bg);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
     }
 
-    h1, h2, h3, h4 {
-      font-family: 'Literata', Georgia, serif;
-      line-height: 1.15;
-      font-weight: 600;
-      color: var(--fg);
-    }
-
+    h1, h2, h3, h4 { font-family: var(--sans); line-height: 1.2; font-weight: 700; color: var(--fg); }
     a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s ease, color 0.2s ease; }
     a:hover { border-bottom-color: var(--accent); color: var(--accent-hover); }
-    a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; border-bottom-color: transparent; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; border-bottom-color: transparent; }
 
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
+
+    /* Header / Nav */
+    .bar { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+    .logo { display: flex; align-items: center; gap: 10px; font: 700 18px var(--sans); }
+    .logo svg { width: 32px; height: 32px; }
+    .chip { border: 1px solid var(--border); border-radius: 10px; padding: 4px 10px; font: 500 12px var(--sans); color: var(--fg-muted); }
+    .chip b { color: var(--yellow); font-weight: 600; }
 
     /* Hero */
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      align-items: center;
-      gap: 72px;
-      padding: 140px 24px 100px;
-      max-width: 1360px;
-      margin: 0 auto;
-    }
+    .hero { padding: 40px 0 24px; text-align: center; }
+    h1 { margin: 0; font-size: clamp(36px, 9vw, 72px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 800; font-variation-settings: "wdth" 130, "opsz" 144; }
+    .sub { max-width: 48ch; margin: 14px auto 0; color: var(--fg-muted); font-size: 17px; }
 
-    .hero-left { opacity: 0; transform: translateY(28px); animation: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .hero-right { opacity: 0; transform: translateY(28px); animation: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards; }
+    /* Idle equalizer */
+    .idle { display: flex; align-items: center; gap: 3px; height: 48px; margin-top: 24px; justify-content: center; }
+    .idle i { flex: 1; max-width: 8px; border-radius: 3px; background: var(--c); height: 100%; transform: scaleY(0.2); animation: eq 1.6s ease-in-out infinite alternate; animation-delay: var(--d); }
+    @keyframes eq { to { transform: scaleY(1); } }
 
-    @keyframes hero-in {
-      to { opacity: 1; transform: translateY(0); }
-    }
+    /* Tabs */
+    .nav { display: flex; gap: 6px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 999px; padding: 6px; margin: 24px auto 0; max-width: 400px; }
+    .tab { all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; border-radius: 999px; padding: 10px 20px; font: 600 14px var(--sans); color: var(--fg-muted); transition: all 0.2s; }
+    .tab svg { width: 18px; height: 18px; fill: currentColor; }
+    .tab[aria-selected="true"] { background: var(--accent); color: #0d0f12; }
+    .tab:not([aria-selected="true"]):hover { color: var(--fg); background: var(--bg-card); }
 
-    @media (prefers-reduced-motion: reduce) {
-      .hero-left, .hero-right { opacity: 1; transform: none; animation: none; }
-    }
+    /* Panels */
+    .panel { display: none; animation: fadeIn 0.3s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 10px 16px;
-      border-radius: 999px;
-      margin-bottom: 28px;
-      width: fit-content;
-    }
+    /* Composer / Form */
+    .composer { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-top: 24px; }
+    .field { position: relative; margin-bottom: 16px; }
+    .field input, .field textarea { width: 100%; background: var(--bg-input); color: var(--fg); border: 2px solid transparent; border-radius: 14px; padding: 28px 18px 10px; font: 400 16px var(--sans); resize: vertical; transition: border-color 0.2s; }
+    .field input:focus, .field textarea:focus { outline: 0; border-color: var(--accent); }
+    .field label { position: absolute; left: 18px; top: 9px; font: 500 12px var(--sans); color: var(--fg-muted); transition: all 0.15s; pointer-events: none; }
+    .field input:focus + label, .field input:not(:placeholder-shown) + label,
+    .field textarea:focus + label, .field textarea:not(:placeholder-shown) + label { top: -8px; left: 14px; font-size: 10px; background: var(--bg-elevated); padding: 0 4px; color: var(--accent); }
+    .field input::placeholder, .field textarea::placeholder { color: transparent; }
 
-    .hero-badge::before {
-      content: '';
-      width: 7px; height: 7px;
-      background: var(--accent);
-      border-radius: 50%;
-      animation: breathe 2.5s ease-in-out infinite;
-    }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .row > .field { flex: 1; min-width: 120px; margin-bottom: 0; }
 
-    @keyframes breathe {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.55; transform: scale(0.8); }
-    }
+    /* Mode selector */
+    .mode-section { margin: 20px 0; }
+    .section-label { font: 600 12px var(--sans); color: var(--fg-muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .modes { display: flex; gap: 10px; }
+    .mode { flex: 1; background: var(--bg-input); border: 2px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; transition: all 0.2s; text-align: center; }
+    .mode:hover { border-color: var(--accent); }
+    .mode.active { border-color: var(--accent); background: var(--accent-soft); }
+    .mode .icon { font-size: 24px; margin-bottom: 6px; }
+    .mode .title { font: 700 15px var(--sans); margin-bottom: 2px; }
+    .mode .desc { font-size: 12px; color: var(--fg-muted); }
 
-    .hero h1 {
-      font-size: clamp(50px, 6.5vw, 80px);
-      letter-spacing: -0.035em;
-      margin-bottom: 20px;
-      max-width: 95%;
-    }
+    /* Output selector (text only for now) */
+    .output-section { margin: 20px 0; padding: 16px; background: var(--bg-input); border-radius: 14px; }
+    .output-opts { display: flex; gap: 10px; }
+    .radio-opt { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; background: var(--bg-elevated); border: 2px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; transition: all 0.2s; }
+    .radio-opt.active { border-color: var(--accent); background: var(--accent-soft); }
+    .radio-opt .opt-icon { font-size: 22px; }
+    .radio-opt .opt-text { font: 600 13px var(--sans); }
 
-    .hero h1 em { font-style: italic; font-weight: 700; color: var(--accent); }
+    /* Generate Button */
+    .btn { all: unset; box-sizing: border-box; cursor: pointer; border-radius: 999px; padding: 14px 28px; font: 600 15px var(--sans); text-align: center; transition: transform 0.12s, background 0.2s; }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .btn.fill { background: var(--accent); color: #0d0f12; }
+    .btn.fill:hover { background: var(--accent-hover); }
+    .btn.big { padding: 18px 36px; font-size: 16px; width: 100%; }
+    .btn.tonal { background: var(--bg-card); color: var(--fg); border: 1px solid var(--border); }
+    .hint { font: 400 12px var(--mono); color: var(--fg-muted); margin-top: 10px; text-align: center; }
+    .hint.bad { color: var(--red); }
 
-    .hero-lead {
-      font-size: clamp(19px, 2.6vw, 23px);
-      color: var(--fg-muted);
-      max-width: 540px;
-      margin-bottom: 36px;
-      line-height: 1.7;
-    }
+    /* Progress Card */
+    .card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-top: 20px; display: none; }
+    .card.visible { display: block; animation: slideUp 0.3s ease; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
+    .state { font: 700 20px var(--sans); }
+    .s-queued { color: var(--yellow); }
+    .s-in_progress { color: var(--blue); }
+    .s-completed { color: var(--green); }
+    .s-failed { color: var(--red); }
+    .pct { font-size: clamp(48px, 12vw, 88px); line-height: 0.85; font-weight: 800; letter-spacing: -0.04em; font-variation-settings: "wdth" 125, "opsz" 144; font-variant-numeric: tabular-nums; color: var(--fg); }
+    .pct small { font-size: 0.35em; font-weight: 500; color: var(--fg-muted); }
 
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 16px;
-      font-weight: 600;
-      padding: 18px 36px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #FFFFFF;
-      border: none;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-decoration: none;
-      box-shadow: var(--shadow-sm);
-    }
-    .hero-cta:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: var(--shadow); }
-    .hero-cta:active { transform: translateY(0); }
-    .hero-cta.full { width: 100%; justify-content: center; }
+    /* Waveform */
+    .wave { display: flex; align-items: center; gap: 3px; height: 100px; margin: 20px 0 10px; }
+    .wave i { flex: 1; min-width: 1px; border-radius: 3px; background: var(--bg-input); height: var(--h); transition: height 0.1s ease; }
+    .wave i.on { background: var(--c); }
+    .wave.live i.edge { animation: pulse 0.7s ease-in-out infinite alternate; background: var(--fg); }
+    @keyframes pulse { to { opacity: 0.3; } }
 
-    @media (prefers-reduced-motion: reduce) {
-      .hero-cta:hover { transform: none; }
-    }
+    .meta { display: flex; justify-content: space-between; font: 400 13px var(--mono); color: var(--fg-muted); gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .stat { background: var(--bg-input); border-radius: 14px; padding: 14px 8px; text-align: center; }
+    .stat small { display: block; color: var(--fg-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat b { font: 700 22px var(--sans); }
+    .stat.warn b { color: var(--yellow); }
+    .stat.error b { color: var(--red); }
 
-    /* Preview Panel */
-    .preview-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      position: relative;
-    }
+    .jobs { list-style: none; margin: 18px 0 0; padding: 0; font-size: 13px; color: var(--fg-muted); max-height: 200px; overflow-y: auto; }
+    .jobs li { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--border); font-family: var(--mono); }
+    .jobs li:first-child { border-top: none; }
+    .jobs li .ch { color: var(--fg); }
 
-    .preview-panel::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      opacity: 0.6;
-    }
+    /* Download button in progress card */
+    .dl-row { display: flex; gap: 10px; margin-top: 16px; }
+    .dl-row .btn { flex: 1; }
 
-    .preview-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-elevated);
-    }
+    /* Library */
+    .lib-head { font: 800 clamp(28px, 6vw, 44px)/1 var(--sans); letter-spacing: -0.03em; font-variation-settings: "wdth" 125; margin: 30px 0 20px; }
+    .releases { display: grid; gap: 14px; }
+    .rel { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .rel:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+    .rel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+    .rel h3 { margin: 0; font: 700 18px var(--sans); line-height: 1.3; }
+    .rel-meta { display: flex; flex-wrap: wrap; gap: 8px; font: 400 12px var(--mono); color: var(--fg-muted); }
+    .rel-tag { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+    .rel p { margin: 2px 0 0; color: var(--fg-muted); font-size: 14px; }
+    .rel .row { justify-content: space-between; margin-top: 16px; }
+    .rel .btn { min-width: 140px; }
+    .empty { color: var(--fg-muted); text-align: center; padding: 60px 20px; }
+    .empty svg { width: 64px; height: 64px; margin-bottom: 16px; opacity: 0.4; }
 
-    .preview-dots { display: flex; gap: 7px; }
-    .preview-dots span {
-      width: 12px; height: 12px;
-      border-radius: 50%;
-      background: var(--fg-subtle);
-    }
-    .preview-dots span:first-child { background: #E85A4F; }
-    .preview-dots span:nth-child(2) { background: #F0B03E; }
-    .preview-dots span:last-child { background: #3EC99E; }
+    /* Bottom Nav (mobile) */
+    .bottom-nav { display: none; position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); gap: 6px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 999px; padding: 6px; z-index: 50; box-shadow: var(--shadow); }
+    .bottom-nav .tab { padding: 10px 18px; font-size: 13px; }
+    .bottom-nav .tab svg { width: 18px; height: 18px; }
+    @media (max-width: 640px) { .bottom-nav { display: flex; } .nav { display: none; } body { padding-bottom: 90px; } }
 
-    .preview-title {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--fg-subtle);
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-    }
+    /* Toast */
+    .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 14px 20px; font: 500 14px var(--sans); color: var(--fg); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: all 0.3s ease; z-index: 100; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.success { border-color: var(--green); }
+    .toast.error { border-color: var(--red); }
 
-    .preview-content {
-      padding: 36px 28px 44px;
-      font-family: 'Literata', Georgia, serif;
-      font-size: 19px;
-      line-height: 1.85;
-      color: var(--fg);
-      max-height: 560px;
-      overflow-y: auto;
-    }
-
-    .preview-content::-webkit-scrollbar { width: 7px; }
-    .preview-content::-webkit-scrollbar-track { background: transparent; }
-    .preview-content::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
-
-    .preview-chapter-title {
-      font-size: 23px;
-      color: var(--gold);
-      margin-bottom: 10px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .preview-text p { margin-bottom: 1.6em; text-align: justify; }
-    .preview-text .note { font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--gold); font-style: italic; margin-bottom: 1.2em; display: block; }
-
-    /* Features */
-    .features {
-      padding: 120px 24px;
-      background: var(--bg-elevated);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .features-header { text-align: center; max-width: 680px; margin: 0 auto 72px; }
-    .features-header h2 { font-size: clamp(34px, 4.2vw, 48px); margin-bottom: 18px; }
-    .features-header p { color: var(--fg-muted); font-size: 19px; }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      max-width: 1040px;
-      margin: 0 auto;
-    }
-
-    .feature-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 36px;
-      transition: all 0.3s ease;
-    }
-    .feature-card:hover { border-color: var(--border-strong); transform: translateY(-3px); box-shadow: var(--shadow-sm); }
-
-    @media (prefers-reduced-motion: reduce) {
-      .feature-card:hover { transform: none; box-shadow: none; }
-    }
-
-    .feature-icon {
-      width: 52px; height: 52px;
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 22px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .feature-card h3 { font-size: 21px; margin-bottom: 12px; }
-    .feature-card p { color: var(--fg-muted); font-size: 15px; line-height: 1.75; }
-
-    /* Download Section */
-    .download-section {
-      padding: 120px 24px;
-      max-width: 740px;
-      margin: 0 auto;
-    }
-
-    .download-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 56px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .download-card::before {
-      content: '';
-      position: absolute;
-      top: -60%; right: -25%;
-      width: 70%; height: 220%;
-      background: radial-gradient(ellipse, var(--accent-soft) 0%, transparent 65%);
-      pointer-events: none;
-    }
-
-    .download-header { margin-bottom: 36px; position: relative; z-index: 1; }
-    .download-header h2 { font-size: clamp(30px, 3.8vw, 42px); margin-bottom: 14px; }
-    .download-header p { color: var(--fg-muted); font-size: 18px; }
-
-    .download-form { position: relative; z-index: 1; }
-    .form-group { margin-bottom: 22px; }
-    .form-label {
-      display: block;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--fg-subtle);
-      margin-bottom: 10px;
-    }
-    .form-input {
-      width: 100%;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 17px;
-      padding: 18px 20px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--fg);
-      transition: all 0.2s ease;
-    }
-    .form-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.18); }
-    .form-input::placeholder { color: var(--fg-subtle); }
-
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
-
-    .form-help { font-size: 13px; color: var(--fg-subtle); margin-top: 6px; }
-
-    .download-action { margin-top: 6px; }
-    .hero-cta.full { width: 100%; justify-content: center; }
-
-    .download-note {
-      margin-top: 28px;
-      padding: 24px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 14.5px;
-      line-height: 1.8;
-      color: var(--fg-muted);
-    }
-    .download-note strong { color: var(--gold); display: block; margin-bottom: 12px; font-family: 'Literata', serif; font-size: 17px; font-weight: 600; }
-    .download-note ol { margin-left: 22px; color: var(--fg-muted); }
-    .download-note li { margin-bottom: 8px; }
-    .download-note code {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-family: 'JetBrains Mono', 'Fira Code', monospace;
-      font-size: 12.5px;
-      color: var(--gold);
-    }
-
-    /* Status elements */
-    .download-status {
-      display: none;
-      padding: 16px 20px;
-      border-radius: var(--radius-sm);
-      margin-bottom: 16px;
-      font-size: 15px;
-    }
-    .download-status.status-success {
-      background: rgba(62, 184, 158, 0.15);
-      border: 1px solid var(--jade);
-      color: var(--jade);
-    }
-    .download-status.status-error {
-      background: rgba(232, 108, 74, 0.15);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-    }
-    .download-status.status-info {
-      background: var(--accent-soft);
-      border: 1px solid var(--accent);
-      color: var(--fg);
-    }
-
-    .run-info {
-      display: none;
-      margin-top: 24px;
-      padding: 20px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-    }
-
-    /* Footer */
-    .footer {
-      padding: 72px 24px 36px;
-      border-top: 1px solid var(--border);
-      background: var(--bg-elevated);
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.8fr repeat(3, 1fr);
-      gap: 48px;
-      max-width: 1040px;
-      margin: 0 auto 48px;
-    }
-
-    .footer-brand .logo {
-      font-family: 'Literata', serif;
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--fg);
-    }
-    .footer-brand .logo span { color: var(--accent); }
-    .footer-brand p { color: var(--fg-muted); font-size: 15px; line-height: 1.75; margin-top: 18px; max-width: 280px; }
-
-    .footer-col h4 { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-subtle); margin-bottom: 18px; }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
-    .footer-col a { font-size: 15px; color: var(--fg-muted); border-bottom: none; transition: color 0.2s; }
-    .footer-col a:hover { color: var(--accent); }
-
-    .footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--fg-subtle);
-    }
-
-    .footer-links { display: flex; gap: 28px; }
-    .footer-links a { color: var(--fg-subtle); font-size: 13px; }
-    .footer-links a:hover { color: var(--accent); }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; gap: 48px; padding: 100px 24px 70px; text-align: center; }
-      .hero h1 { max-width: 100%; }
-      .hero-lead { margin-left: auto; margin-right: auto; }
-      .hero-cta { width: 100%; justify-content: center; }
-      .preview-panel { max-width: 560px; margin: 0 auto; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 560px) {
-      .hero { padding: 70px 20px 50px; }
-      .hero h1 { font-size: 42px; }
-      .footer-grid { grid-template-columns: 1fr; text-align: center; }
-      .footer-brand .logo { display: inline-block; }
-      .footer-brand p { margin-left: auto; margin-right: auto; }
-      .footer-bottom { flex-direction: column; gap: 14px; text-align: center; }
-      .download-card { padding: 36px 24px; }
-      .features { padding: 90px 20px; }
-    }
+    /* Utility */
+    .hidden { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   </style>
 </head>
 <body>
-  <!-- Hero -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-left">
-      <span class="hero-badge">TomatoMTL Downloader</span>
-      <h1 id="hero-title">Download <em>your</em> novels</h1>
-      <p class="hero-lead">A clean, reading-first tool for Chinese web novels from TomatoMTL. Enter a URL, pick chapters, get a clean .txt file. No bloat, no tracking.</p>
-      <a href="#download" class="hero-cta">Start Downloading</a>
+  <!-- Header -->
+  <header class="bar">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+      <span>Tomato Novel Downloader</span>
     </div>
+    <div class="chip">by <b>Cracked Player</b></div>
+  </header>
 
-    <div class="hero-right">
-      <div class="preview-panel" aria-label="Live chapter preview">
-        <div class="preview-header">
-          <div class="preview-dots"><span></span><span></span><span></span></div>
-          <span class="preview-title">Chapter Preview — Live from TomatoMTL</span>
-        </div>
-        <div class="preview-content">
-          <div class="preview-chapter-title">Chapter 1 — A Fake Marriage?</div>
-          <div class="preview-text">
-            <span class="note">[This book was reported and has been modified in some places. I've tried my best to make it flow smoothly.]</span>
-            <p>"Who am I? Where am I? What did I do last night?"</p>
-            <p>The room was a mess. The man's shirt was torn into rags, the woman's dress crumpled at the foot of the bed. An indescribable, ambiguous scent lingered in the air.</p>
-            <p>Xia Feng had been awake for a while. He stood there shirtless, holding Liu Ruyan — also completely naked — in his arms, staring blankly at the ceiling.</p>
-            <p>"Hmm..." The person in his arms stirred, letting out a soft, kitten-like nasal sound. Liu Ruyan's smooth body shifted, finding a more comfortable position, pressing tightly against his chest.</p>
-            <p>Those eyes, usually carrying a hint of aloofness, were now alluring, watery, and seemed capable of stealing one's soul.</p>
-            <p>"Are you stunned?" Liu Ruyan's voice was hoarse from just waking up, yet held a hint of allure.</p>
-            <p>"What are you staring at the ceiling for so early in the morning? What, are you unhappy with my performance yesterday?"</p>
-            <span class="note">[The protagonist is a transmigrator. In his past life, a short drama called "Stop Torturing the CEO, the Empress Has Returned" traumatized him — the female lead was named Liu Ruyan.]</span>
-          </div>
-        </div>
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Paste a novel.<br>Get a <span style="color:var(--accent)">.txt</span>.</h1>
+      <p class="sub">Download chapters from TomatoMTL via GitHub Actions. Runs in the cloud, delivers to your Library.</p>
+      <div class="idle" aria-hidden="true">
+        <i style="--c:var(--accent);--d:0ms"></i>
+        <i style="--c:var(--blue);--d:80ms"></i>
+        <i style="--c:var(--green);--d:160ms"></i>
+        <i style="--c:var(--yellow);--d:240ms"></i>
+        <i style="--c:var(--red);--d:320ms"></i>
+        <i style="--c:var(--accent);--d:400ms"></i>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Features -->
-  <section class="features" aria-labelledby="features-title">
-    <div class="container">
-      <header class="features-header">
-        <h2 id="features-title">Built for readers</h2>
-        <p>Every decision serves the reading experience — from cookie handling to chapter extraction.</p>
-      </header>
-      <div class="features-grid">
-        <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          </div>
-          <h3>Your Cookies, Your Session</h3>
-          <p>Paste your TomatoMTL cookies once. The GitHub Action uses them securely via encrypted secrets — never logged, never exposed.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 20 16 4"/><line x1="18" y1="2" x2="22" y2="6"/></svg>
-          </div>
-          <h3>Bypasses Cloudflare & Anubis</h3>
-          <p>Playwright + Stealth mode solves the proof-of-work challenges automatically. You get the real chapter content, not a challenge page.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          </div>
-          <h3>Clean Text Output</h3>
-          <p>Extracts MTL-translated chapters as plain text — no ads, no navigation, no tracking scripts. Just the story, ready for your e-reader.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
-          </div>
-          <h3>Video Recordings Included</h3>
-          <p>Every run records the browser session. Download the artifacts to verify exactly what happened — debugging made transparent.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          </div>
-          <h3>Runs on GitHub Actions</h3>
-          <p>No local machine needed. Trigger the workflow, wait a few minutes, download your novel as an artifact. Free for public repos.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </div>
-          <h3>Rate-Limit Aware</h3>
-          <p>Built-in delays respect TomatoMTL's limits (121 ch/hr, 676 ch/day). Your account stays safe while you download.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+    <!-- Desktop Tabs -->
+    <nav class="nav" role="tablist" aria-label="Main tabs">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="generate-panel" id="tab-generate" data-tab="generate">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Generate</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="library-panel" id="tab-library" data-tab="library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span>Library</span>
+      </button>
+    </nav>
 
-  <!-- Download Section -->
-  <section id="download" class="download-section" aria-labelledby="download-title">
-    <div class="container">
-      <div class="download-card">
-        <div class="download-header">
-          <h2 id="download-title">Start a Download</h2>
-          <p>Fill in the details, click the button, get your .zip directly from this page. No GitHub login needed.</p>
+    <!-- Generate Panel -->
+    <section class="panel active" id="generate-panel" role="tabpanel" aria-labelledby="tab-generate">
+      <form class="composer" id="generate-form" novalidate>
+        <div class="field">
+          <input type="url" id="novel-url" name="novel_url" placeholder=" " required pattern="https?://(www\.)?tomatomtl\.com/book/.*">
+          <label for="novel-url">Novel URL (tomatomtl.com/book/...)</label>
         </div>
 
-        <form class="download-form" id="downloadForm">
-          <div class="form-group">
-            <label class="form-label" for="novelUrl">Novel URL</label>
-            <input type="url" id="novelUrl" class="form-input" placeholder="https://tomatomtl.com/book/7528360449612467262/" required>
-            <p class="form-help">The novel's main page URL (not a chapter URL). Found on the novel's info page.</p>
+        <div class="row">
+          <div class="field">
+            <input type="number" id="start-chapter" name="start_chapter" value="1" min="1" max="9999" required placeholder=" ">
+            <label for="start-chapter">Start Chapter</label>
           </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="startChapter">Start Chapter</label>
-              <input type="number" id="startChapter" class="form-input" placeholder="1" min="1" value="1">
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="endChapter">End Chapter (optional)</label>
-              <input type="number" id="endChapter" class="form-input" placeholder="All" min="1">
-              <p class="form-help">Leave empty to download all available chapters.</p>
-            </div>
+          <div class="field">
+            <input type="number" id="end-chapter" name="end_chapter" min="1" max="9999" placeholder=" ">
+            <label for="end-chapter">End Chapter (optional)</label>
           </div>
+        </div>
 
-          <div class="download-action">
-            <button type="submit" class="hero-cta full" id="downloadBtn">
-              <span class="btn-text">Start Download</span>
-              <span class="btn-loading" style="display:none;">Starting...</span>
+        <!-- Mode Selector -->
+        <div class="mode-section">
+          <div class="section-label">Mode</div>
+          <div class="modes">
+            <button type="button" class="mode active" data-mode="fast" aria-pressed="true">
+              <div class="icon">⚡</div>
+              <div class="title">Fast</div>
+              <div class="desc">2.5s delay/chapter</div>
+            </button>
+            <button type="button" class="mode" data-mode="normal" aria-pressed="false">
+              <div class="icon">🐢</div>
+              <div class="title">Normal</div>
+              <div class="desc">5s delay/chapter</div>
             </button>
           </div>
-
-          <div id="downloadStatus" class="download-status"></div>
-
-          <div class="download-note" id="downloadNote">
-            <strong>How it works</strong>
-            <ol>
-              <li>Enter the novel URL and chapter range above</li>
-              <li>Click <strong>Start Download</strong> — triggers GitHub Actions via Netlify function</li>
-              <li>Wait 2–5 minutes while we fetch and package the chapters</li>
-              <li>Get a direct <strong>.zip download link</strong> right here — no GitHub login needed</li>
-            </ol>
-            <p style="margin-top: 14px; font-size: 13px; color: var(--fg-subtle);">Your cookies are stored as GitHub Secrets — no need to paste them each time.</p>
-          </div>
-
-          <div id="runInfo" class="run-info">
-            <h4 style="color: var(--fg); margin-bottom: 12px; font-family: 'Literata', serif; font-size: 18px;">Run Status</h4>
-            <div id="runDetails"></div>
-            <div id="directDownload" style="display:none;"></div>
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <p class="logo">Tomato<span>DL</span></p>
-          <p>A reading-first downloader for TomatoMTL. Built with Playwright, deployed on GitHub Actions + Netlify. For personal use only — respect creators and rate limits.</p>
         </div>
-        <nav class="footer-col" aria-label="Project">
-          <h4>Project</h4>
-          <ul>
-            <li><a href="https://github.com/hanshu1202/Tomato-Novel-Downloader" target="_blank" rel="noopener">GitHub Repository</a></li>
-            <li><a href="https://github.com/hanshu1202/Tomato-Novel-Downloader/issues" target="_blank" rel="noopener">Report Issues</a></li>
-            <li><a href="https://github.com/hanshu1202/Tomato-Novel-Downloader/actions" target="_blank" rel="noopener">View Runs</a></li>
-          </ul>
-        </nav>
-        <nav class="footer-col" aria-label="Resources">
-          <h4>Resources</h4>
-          <ul>
-            <li><a href="https://www.tomatomtl.com" target="_blank" rel="noopener">TomatoMTL Website</a></li>
-            <li><a href="https://playwright.dev" target="_blank" rel="noopener">Playwright Docs</a></li>
-            <li><a href="https://github.com/marketplace/actions" target="_blank" rel="noopener">GitHub Actions</a></li>
-          </ul>
-        </nav>
-        <nav class="footer-col" aria-label="Legal">
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="#">Personal Use Only</a></li>
-            <li><a href="#">Rate Limit Respect</a></li>
-            <li><a href="#">No Redistribution</a></li>
-          </ul>
-        </nav>
-      </div>
-      <div class="footer-bottom">
-        <p>Not affiliated with TomatoMTL. Download for personal reading only.</p>
-        <div class="footer-links">
-          <a href="#">Privacy</a>
-          <a href="#">Terms</a>
+
+        <!-- Output (text only) -->
+        <div class="output-section">
+          <div class="section-label">Output Format</div>
+          <div class="output-opts">
+            <button type="button" class="radio-opt active" data-output="txt" aria-pressed="true">
+              <div class="opt-icon">📄</div>
+              <div class="opt-text">Text (.txt)</div>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn fill big" id="generate-btn">
+          <span class="btn-text">Generate .txt</span>
+          <span class="btn-loading hidden">Starting…</span>
+        </button>
+
+        <p class="hint" id="generate-hint">Runs on GitHub Actions · 30 min max · Uses your cookies</p>
+      </form>
+
+      <!-- Progress Card -->
+      <article class="card" id="progress-card" role="status" aria-live="polite">
+        <div class="head">
+          <div>
+            <div class="state s-queued" id="run-state">Queued</div>
+            <div style="font-size:13px;color:var(--fg-muted);margin-top:2px" id="run-chapters">—</div>
+          </div>
+          <div class="pct" id="run-pct">0<small>%</small></div>
+        </div>
+        <div class="wave" id="waveform" role="img" aria-label="Progress waveform"></div>
+        <div class="meta">
+          <span id="run-eta">Estimating…</span>
+          <span id="run-speed">—</span>
+          <span id="run-time">0:00</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>Completed</small><b id="stat-done">0</b></div>
+          <div class="stat"><small>Total</small><b id="stat-total">—</b></div>
+          <div class="stat"><small>Speed</small><b id="stat-speed">— ch/min</b></div>
+        </div>
+        <ul class="jobs" id="job-log" aria-label="Chapter download log"></ul>
+        <div class="dl-row hidden" id="dl-row">
+          <a class="btn fill" id="dl-btn" href="#" download>Download .txt</a>
+          <button class="btn tonal" id="dl-open" type="button">Open Release</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Library Panel -->
+    <section class="panel" id="library-panel" role="tabpanel" aria-labelledby="tab-library">
+      <h2 class="lib-head">Library</h2>
+      <div class="releases" id="releases-grid" role="list" aria-label="Downloaded novels">
+        <div class="empty" id="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"/><polyline points="17 21 12 16 7 21"/><polyline points="7 3 12 8 17 3"/></svg>
+          <p>No downloads yet</p>
+          <p style="font-size:13px;margin-top:4px">Generate your first novel to see it here</p>
         </div>
       </div>
-    </div>
-  </footer>
+    </section>
+  </main>
+
+  <!-- Bottom Nav (Mobile) -->
+  <nav class="bottom-nav" role="tablist" aria-label="Mobile tabs">
+    <button class="tab" role="tab" aria-selected="true" aria-controls="generate-panel" id="tab-generate-m" data-tab="generate">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span>Generate</span>
+    </button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="library-panel" id="tab-library-m" data-tab="library">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <span>Library</span>
+    </button>
+  </nav>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
 
   <script>
-    // CONFIG: Set WEBHOOK_SECRET in Netlify Environment Variables (Site settings → Environment variables)
-    // This protects your trigger endpoint from unauthorized calls
-    // In production, inject via Netlify build env var: window.WEBHOOK_SECRET = process.env.WEBHOOK_SECRET
-    const WEBHOOK_SECRET = window.WEBHOOK_SECRET || 'YOUR_WEBHOOK_SECRET_HERE';
+    // ============ Config ============
+    const API_BASE = '/.netlify/functions';
+    const WEBHOOK_SECRET = ''; // Set via Netlify env or build-time injection
+    const WAVEFORM_BARS = 72;
 
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+    // ============ State ============
+    let currentRunId = null;
+    let pollInterval = null;
+    let startTime = 0;
+    let waveformAnimation = null;
+
+    // ============ Elements ============
+    const tabs = document.querySelectorAll('[data-tab]');
+    const panels = { generate: document.getElementById('generate-panel'), library: document.getElementById('library-panel') };
+    const form = document.getElementById('generate-form');
+    const btn = document.getElementById('generate-btn');
+    const btnText = btn.querySelector('.btn-text');
+    const btnLoading = btn.querySelector('.btn-loading');
+    const hint = document.getElementById('generate-hint');
+    const progressCard = document.getElementById('progress-card');
+    const waveform = document.getElementById('waveform');
+    const runState = document.getElementById('run-state');
+    const runPct = document.getElementById('run-pct');
+    const runChapters = document.getElementById('run-chapters');
+    const runEta = document.getElementById('run-eta');
+    const runSpeed = document.getElementById('run-speed');
+    const runTime = document.getElementById('run-time');
+    const statDone = document.getElementById('stat-done');
+    const statTotal = document.getElementById('stat-total');
+    const statSpeed = document.getElementById('stat-speed');
+    const jobLog = document.getElementById('job-log');
+    const dlRow = document.getElementById('dl-row');
+    const dlBtn = document.getElementById('dl-btn');
+    const dlOpen = document.getElementById('dl-open');
+    const releasesGrid = document.getElementById('releases-grid');
+    const emptyState = document.getElementById('empty-state');
+    const toast = document.getElementById('toast');
+
+    // Mode buttons
+    const modeBtns = document.querySelectorAll('.mode');
+    let currentMode = 'fast';
+
+    // ============ Utils ============
+    function showToast(msg, type = '') {
+      toast.textContent = msg;
+      toast.className = 'toast show ' + type;
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+
+    function switchTab(tabName) {
+      tabs.forEach(t => {
+        const isActive = t.dataset.tab === tabName;
+        t.setAttribute('aria-selected', isActive);
+        t.classList.toggle('active', isActive);
       });
+      Object.values(panels).forEach(p => p.classList.toggle('active', p.id === `${tabName}-panel`));
+    }
+
+    function setGenerating(isLoading) {
+      btn.disabled = isLoading;
+      btnText.classList.toggle('hidden', isLoading);
+      btnLoading.classList.toggle('hidden', !isLoading);
+    }
+
+    // ============ Waveform ============
+    function initWaveform() {
+      waveform.innerHTML = '';
+      waveform.style.setProperty('--bars', WAVEFORM_BARS);
+      for (let i = 0; i < WAVEFORM_BARS; i++) {
+        const bar = document.createElement('i');
+        bar.style.setProperty('--h', `${10 + Math.random() * 20}%`);
+        bar.style.setProperty('--c', i % 3 === 0 ? 'var(--accent)' : i % 3 === 1 ? 'var(--blue)' : 'var(--green)');
+        waveform.appendChild(bar);
+      }
+    }
+
+    function animateWaveform(progress, isLive) {
+      const bars = waveform.querySelectorAll('i');
+      bars.forEach((bar, i) => {
+        const baseHeight = 10 + Math.sin(Date.now() / 300 + i * 0.3) * 15;
+        const targetHeight = isLive
+          ? baseHeight + (progress / 100) * 70
+          : baseHeight * (1 - progress / 100) + 5;
+        bar.style.setProperty('--h', `${Math.max(5, Math.min(95, targetHeight))}%`);
+      });
+    }
+
+    function startWaveform(progress) {
+      if (waveformAnimation) cancelAnimationFrame(waveformAnimation);
+      function frame() {
+        animateWaveform(progress, true);
+        waveformAnimation = requestAnimationFrame(frame);
+      }
+      frame();
+    }
+
+    function stopWaveform() {
+      if (waveformAnimation) cancelAnimationFrame(waveformAnimation);
+      waveformAnimation = null;
+      // Animate down
+      let p = parseInt(runPct.textContent) || 0;
+      function down() {
+        p = Math.max(0, p - 2);
+        animateWaveform(p, false);
+        if (p > 0) requestAnimationFrame(down);
+      }
+      down();
+    }
+
+    // ============ Time formatting ============
+    function formatTime(ms) {
+      const s = Math.floor(ms / 1000);
+      const m = Math.floor(s / 60);
+      const h = Math.floor(m / 60);
+      if (h > 0) return `${h}:${String(m % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      return `${m}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    // ============ API ============
+    async function apiFetch(path, options = {}) {
+      const headers = {
+        'Content-Type': 'application/json',
+        ...options.headers,
+      };
+      if (WEBHOOK_SECRET) {
+        headers['Authorization'] = `Bearer ${WEBHOOK_SECRET}`;
+        headers['X-Webhook-Secret'] = WEBHOOK_SECRET;
+      }
+      const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ error: 'Request failed' }));
+        throw new Error(err.error || `HTTP ${res.status}`);
+      }
+      return res.json();
+    }
+
+    // ============ Generate Flow ============
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const novelUrl = formData.get('novel_url').trim();
+      const startChapter = formData.get('start_chapter');
+      const endChapter = formData.get('end_chapter') || '';
+      const mode = currentMode;
+
+      if (!novelUrl || !novelUrl.includes('tomatomtl.com/book/')) {
+        showToast('Please enter a valid tomatomtl.com/book/ URL', 'error');
+        return;
+      }
+
+      setGenerating(true);
+      hint.textContent = 'Dispatching workflow…';
+      progressCard.classList.remove('visible');
+      dlRow.classList.add('hidden');
+      initWaveform();
+
+      try {
+        const res = await apiFetch('/trigger', {
+          method: 'POST',
+          body: JSON.stringify({ novel_url: novelUrl, start_chapter: startChapter, end_chapter: endChapter, mode }),
+        });
+
+        currentRunId = res.run_id;
+        startTime = Date.now();
+        progressCard.classList.add('visible');
+        runState.textContent = 'Queued';
+        runState.className = 'state s-queued';
+        runPct.textContent = '0%';
+        runChapters.textContent = `Ch ${startChapter}${endChapter ? ` – ${endChapter}` : '…'}`;
+        statDone.textContent = '0';
+        statTotal.textContent = endChapter ? endChapter - startChapter + 1 : '—';
+        statSpeed.textContent = '— ch/min';
+        jobLog.innerHTML = '';
+        hint.textContent = 'Workflow queued…';
+        startPolling();
+        showToast('Workflow started!', 'success');
+      } catch (err) {
+        setGenerating(false);
+        hint.textContent = 'Runs on GitHub Actions · 30 min max · Uses your cookies';
+        showToast(err.message, 'error');
+      }
     });
 
-    // Download form handler
-    const downloadForm = document.getElementById('downloadForm');
-    const downloadBtn = document.getElementById('downloadBtn');
-    const btnText = downloadBtn.querySelector('.btn-text');
-    const btnLoading = downloadBtn.querySelector('.btn-loading');
-    const downloadStatus = document.getElementById('downloadStatus');
-    const downloadNote = document.getElementById('downloadNote');
-    const runInfo = document.getElementById('runInfo');
-    const runDetails = document.getElementById('runDetails');
-    const directDownload = document.getElementById('directDownload');
-
-    // Helper to show status messages
-    function showStatus(element, message, type = 'info') {
-      element.style.display = 'block';
-      element.innerHTML = message;
-      element.className = `download-status status-${type}`;
+    // ============ Polling ============
+    function startPolling() {
+      if (pollInterval) clearInterval(pollInterval);
+      pollInterval = setInterval(pollProgress, 8000);
+      pollProgress(); // immediate
     }
-
-    function hideStatus(element) {
-      element.style.display = 'none';
-      element.innerHTML = '';
-      element.className = 'download-status';
-    }
-
-    let pollInterval = null;
-    let currentRunId = null;
 
     function stopPolling() {
-      if (pollInterval) {
-        clearInterval(pollInterval);
-        pollInterval = null;
+      if (pollInterval) clearInterval(pollInterval);
+      pollInterval = null;
+    }
+
+    async function pollProgress() {
+      if (!currentRunId) return;
+      try {
+        const res = await apiFetch(`/progress?run_id=${currentRunId}`);
+        updateProgressUI(res);
+        if (res.status === 'completed' || res.status === 'failed') {
+          stopPolling();
+          setGenerating(false);
+          if (res.status === 'completed') {
+            showToast('Download ready!', 'success');
+          } else {
+            showToast('Workflow failed', 'error');
+          }
+        }
+      } catch (err) {
+        console.warn('Poll error:', err);
       }
     }
 
-    async function checkStatus(runId) {
-      try {
-        const response = await fetch(`/.netlify/functions/trigger-download/status?run_id=${runId}`, {
-          headers: {
-            'Authorization': `Bearer ${WEBHOOK_SECRET}`,
-          },
-        });
+    function updateProgressUI(res) {
+      const elapsed = Date.now() - startTime;
+      runTime.textContent = formatTime(elapsed);
 
-        if (!response.ok) {
-          throw new Error(`Status check failed: ${response.status}`);
-        }
+      // State badge
+      runState.textContent = res.status.charAt(0).toUpperCase() + res.status.slice(1).replace('_', ' ');
+      runState.className = `state s-${res.status}`;
 
-        const result = await response.json();
+      // Progress %
+      const pct = Math.min(100, Math.max(0, res.progress || 0));
+      runPct.textContent = `${pct}%`;
+      startWaveform(pct);
 
-        if (result.status === 'completed') {
-          stopPolling();
-          showStatus(downloadStatus, `
-            <strong>✓ Download ready!</strong>
-            <p style="margin-top: 8px; color: var(--fg-muted);">Your novel is ready to download.</p>
-          `, 'success');
-          runDetails.innerHTML = `
-            <p style="color: var(--fg); margin-bottom: 12px;">Status: <strong style="color: var(--jade)">completed</strong></p>
-          `;
-          if (directDownload) {
-            directDownload.style.display = 'block';
-            directDownload.innerHTML = `
-              <a href="/.netlify/functions/trigger-download/download?run_id=${runId}" class="hero-cta full" style="width: auto; display: inline-flex;">
-                Download Novel (.zip)
-              </a>
-              <p style="margin-top: 8px; font-size: 13px; color: var(--fg-subtle);">${result.filename || 'novel.zip'}</p>
-            `;
-          }
-        } else if (result.status === 'failed') {
-          stopPolling();
-          showStatus(downloadStatus, `
-            <strong>✗ Download failed</strong>
-            <p style="margin-top: 8px; color: var(--fg-muted);">${result.error || 'Unknown error'}</p>
-          `, 'error');
-          runDetails.innerHTML = `
-            <p style="color: var(--accent); margin-bottom: 8px;">Status: <strong>failed</strong></p>
-            <p style="color: var(--fg-muted); font-size: 13px;">${result.error || 'Unknown error'}</p>
-          `;
-          if (result.run_url) {
-            runDetails.innerHTML += `
-              <p style="margin-top: 12px;">
-                <a href="${result.run_url}" target="_blank" class="hero-cta" style="width: auto; display: inline-flex; font-size: 14px; padding: 10px 20px;">
-                  View Run on GitHub
-                </a>
-              </p>
-            `;
-          }
+      // Chapter info
+      if (res.completed_chapters > 0 || res.total_chapters > 0) {
+        statDone.textContent = res.completed_chapters || 0;
+        statTotal.textContent = res.total_chapters || '—';
+        runChapters.textContent = `Ch ${res.completed_chapters || 0} / ${res.total_chapters || '?'}`;
+      }
+
+      // Speed & ETA
+      if (res.completed_chapters > 0 && elapsed > 10000) {
+        const chPerMin = (res.completed_chapters / elapsed) * 60000;
+        statSpeed.textContent = `${chPerMin.toFixed(1)} ch/min`;
+        runSpeed.textContent = `${chPerMin.toFixed(1)} ch/min`;
+        if (res.total_chapters && res.completed_chapters < res.total_chapters) {
+          const remaining = res.total_chapters - res.completed_chapters;
+          const etaMs = (remaining / chPerMin) * 60000;
+          runEta.textContent = `ETA ${formatTime(etaMs)}`;
         } else {
-          // Still running
-          runDetails.innerHTML = `
-            <p style="color: var(--fg-muted); margin-bottom: 8px;">Status: <strong style="color: var(--gold)">running</strong></p>
-            <p style="color: var(--fg-subtle); font-size: 13px;">${result.progress || 'Workflow in progress...'}</p>
-          `;
+          runEta.textContent = 'Finishing…';
         }
-      } catch (err) {
-        console.warn('Status check error:', err);
-        // Don't stop polling on transient errors
+      }
+
+      // Job log (simulated from chapter progress)
+      if (res.completed_chapters > 0) {
+        const existing = jobLog.querySelectorAll('li').length;
+        if (res.completed_chapters > existing) {
+          for (let i = existing + 1; i <= res.completed_chapters; i++) {
+            const li = document.createElement('li');
+            li.innerHTML = `<span class="ch">Ch ${i}</span><span>Done</span>`;
+            jobLog.appendChild(li);
+          }
+          jobLog.scrollTop = jobLog.scrollHeight;
+        }
+      }
+
+      // Completion
+      if (res.status === 'completed') {
+        stopWaveform();
+        dlRow.classList.remove('hidden');
+        if (res.release_url) {
+          dlBtn.href = res.release_url;
+          dlBtn.download = res.release_name || 'novel.txt';
+          dlOpen.onclick = () => window.open(res.html_url || res.release_url, '_blank');
+        }
+        hint.textContent = 'Completed! Download your .txt or open the release page.';
+        loadReleases(); // Refresh library
+      } else if (res.status === 'failed') {
+        stopWaveform();
+        hint.textContent = 'Workflow failed. Check the GitHub Actions log for details.';
       }
     }
 
-    downloadForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      stopPolling(); // Stop any existing polling
-
-      const novelUrl = document.getElementById('novelUrl').value.trim();
-      const startChapter = document.getElementById('startChapter').value.trim();
-      const endChapter = document.getElementById('endChapter').value.trim();
-
-      if (!novelUrl) {
-        showStatus(downloadStatus, 'Please enter a novel URL', 'error');
-        return;
-      }
-
-      if (!novelUrl.includes('tomatomtl.com/book/')) {
-        showStatus(downloadStatus, 'Please enter a valid TomatoMTL novel URL (e.g. https://tomatomtl.com/book/12345/)', 'error');
-        return;
-      }
-
-      // UI loading state
-      downloadBtn.disabled = true;
-      btnText.style.display = 'none';
-      btnLoading.style.display = 'inline';
-      hideStatus(downloadStatus);
-      downloadNote.style.display = 'none';
-      runInfo.style.display = 'none';
-      if (directDownload) directDownload.style.display = 'none';
-      runDetails.innerHTML = '';
-      if (directDownload) directDownload.innerHTML = '';
-
+    // ============ Library ============
+    async function loadReleases() {
       try {
-        // Call Netlify function to trigger workflow
-        const response = await fetch('/.netlify/functions/trigger-download/trigger', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${WEBHOOK_SECRET}`,
-          },
-          body: JSON.stringify({
-            novel_url: novelUrl,
-            start_chapter: startChapter || 1,
-            end_chapter: endChapter || '',
-          }),
-        });
-
-        const result = await response.json();
-
-        if (!response.ok) {
-          throw new Error(result.error || `HTTP ${response.status}: ${result.details || 'Unknown error'}`);
-        }
-
-        // Success - workflow triggered
-        currentRunId = result.run_id;
-        showStatus(downloadStatus, `
-          <strong>✓ ${result.message}</strong>
-          <p style="margin-top: 8px; color: var(--fg-muted);">Waiting for completion (2–5 minutes)...</p>
-        `, 'success');
-
-        runInfo.style.display = 'block';
-        runDetails.innerHTML = `
-          <p style="color: var(--fg-muted); margin-bottom: 8px;">Run ID: <code style="color: var(--fg);">${currentRunId}</code></p>
-          <p style="color: var(--gold);">Status: <strong>starting...</strong></p>
-        `;
-
-        // Start polling
-        pollInterval = setInterval(() => checkStatus(currentRunId), 10000); // Check every 10s
-        // Initial check after 15s
-        setTimeout(() => checkStatus(currentRunId), 15000);
-
+        const res = await apiFetch('/releases');
+        renderReleases(res.releases || []);
       } catch (err) {
-        console.error('Download error:', err);
-        showStatus(downloadStatus, `
-          <strong>✗ Failed to start download</strong>
-          <p style="margin-top: 8px; color: var(--fg-muted);">${err.message}</p>
-        `, 'error');
-        downloadNote.style.display = 'block';
-      } finally {
-        downloadBtn.disabled = false;
-        btnText.style.display = 'inline';
-        btnLoading.style.display = 'none';
+        console.warn('Failed to load releases:', err);
+        releasesGrid.innerHTML = `<div class="empty"><p>Failed to load library</p><p style="font-size:13px;margin-top:4px">${err.message}</p></div>`;
       }
-    });
+    }
+
+    function renderReleases(releases) {
+      if (!releases.length) {
+        releasesGrid.innerHTML = '';
+        releasesGrid.appendChild(emptyState);
+        emptyState.style.display = 'block';
+        return;
+      }
+      emptyState.style.display = 'none';
+      releasesGrid.innerHTML = '';
+      releases.forEach(r => {
+        const card = document.createElement('article');
+        card.className = 'rel';
+        card.role = 'listitem';
+        const date = new Date(r.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        const size = r.asset ? formatBytes(r.asset.size) : '—';
+        card.innerHTML = `
+          <div class="rel-head">
+            <h3>${escapeHtml(r.name)}</h3>
+            <div class="rel-meta">
+              <span class="rel-tag">${r.start_chapter}–${r.end_chapter}</span>
+              <span>${date}</span>
+              <span>${size}</span>
+            </div>
+          </div>
+          <p>Book ID: ${r.book_id || '—'}</p>
+          <div class="row">
+            <a class="btn fill" href="${r.asset.url}" download="${escapeHtml(r.asset.name)}">Download .txt</a>
+            <a class="btn tonal" href="${r.html_url}" target="_blank" rel="noopener">View Release</a>
+          </div>
+        `;
+        releasesGrid.appendChild(card);
+      });
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return '—';
+      const units = ['B', 'KB', 'MB', 'GB'];
+      let i = 0;
+      while (bytes >= 1024 && i < units.length - 1) { bytes /= 1024; i++; }
+      return `${bytes.toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[s]);
+    }
+
+    // ============ Mode Selector ============
+    modeBtns.forEach(b => b.addEventListener('click', () => {
+      modeBtns.forEach(m => {
+        m.classList.remove('active');
+        m.setAttribute('aria-pressed', 'false');
+      });
+      b.classList.add('active');
+      b.setAttribute('aria-pressed', 'true');
+      currentMode = b.dataset.mode;
+    }));
+
+    // ============ Tabs ============
+    tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+
+    // ============ Init ============
+    initWaveform();
+    loadReleases();
+
+    // ============ Service Worker (optional) ============
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
   </script>
 </body>
 </html>
