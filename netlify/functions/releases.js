@@ -19,6 +19,10 @@ function verifyToken(event) {
 }
 
 async function githubRequest(url, options = {}) {
+  if (!GITHUB_TOKEN) {
+    throw new Error('GITHUB_TOKEN not configured in Netlify environment variables');
+  }
+
   const response = await fetch(url, {
     ...options,
     headers: {

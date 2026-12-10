@@ -9,9 +9,19 @@ const OWNER = process.env.GITHUB_REPO_OWNER || 'hanshu1202';
 const REPO = process.env.GITHUB_REPO_NAME || 'Tomato-Novel-Downloader';
 const WORKFLOW_FILE = process.env.WORKFLOW_FILE || 'download_novel.yml';
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
+const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || '';
 
 // In-memory store for run metadata (use Netlify Blobs in production)
 const runStore = new Map();
+
+function verifyToken(event) {
+  const authHeader = event.headers.authorization || event.headers.Authorization || '';
+  const webhookSecret = event.headers['x-webhook-secret'] || event.headers['X-Webhook-Secret'] || '';
+
+  const bearerToken = authHeader.replace('Bearer ', '');
+  const valid = (bearerToken === WEBHOOK_SECRET) || (webhookSecret === WEBHOOK_SECRET);
+  return valid;
+}
 
 async function githubRequest(url, options = {}) {
   if (!GITHUB_TOKEN) {
@@ -86,6 +96,11 @@ export async function handler(event) {
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method not allowed' }) };
   }
+
+  // Verify token (optional for now - can be enabled later)
+  // if (!verifyToken(event)) {
+  //   return { statusCode: 403, headers, body: JSON.stringify({ error: 'Invalid token' }) };
+  // }
 
   try {
     const body = JSON.parse(event.body || '{}');
