@@ -4,66 +4,68 @@
  */
 
 const GITHUB_API = 'https://api.github.com';
-const UPLOAD_API = 'https://uploads.github.com';
 
 const OWNER = process.env.GITHUB_REPO_OWNER || 'hanshu1202';
 const REPO = process.env.GITHUB_REPO_NAME || 'Tomato-Novel-Downloader';
 const WORKFLOW_FILE = process.env.WORKFLOW_FILE || 'download_novel.yml';
-const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || '';
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
 
 // In-memory store for run metadata (use Netlify Blobs in production)
 const runStore = new Map();
 
-function verifyToken(event) {
-  const authHeader = event.headers.authorization || event.headers.Authorization || '';
-  const webhookSecret = event.headers['x-webhook-secret'] || event.headers['X-Webhook-Secret'] || '';
-
-  const bearerToken = authHeader.replace('Bearer ', '');
-  const valid = (bearerToken === WEBHOOK_SECRET) || (webhookSecret === WEBHOOK_SECRET);
-
-  return valid;
-}
-
 async function githubRequest(url, options = {}) {
-  const response = await fetch(url, {
-    ...options,
-    headers: {
-      'Accept': 'application/vnd.github+json',
-      'Authorization': `Bearer ${GITHUB_TOKEN}`,
-      'X-GitHub-Api-Version': '2022-11-28',
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-  if (!response.ok) {
-    const error = await response.text();
-    throw new Error(`GitHub API error: ${response.status} ${error}`);
+  if (!GITHUB_TOKEN) {
+    throw new Error('GITHUB_TOKEN not configured in Netlify environment variables');
   }
 
-  return response.json();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+
+  try {
+    const response = await fetch(url, {
+      ...options,
+      signal: controller.signal,
+      headers: {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': `Bearer ${GITHUB_TOKEN}`,
+        'X-GitHub-Api-Version': '2022-11-28',
+        'Content-Type': 'application/json',
+        ...options.headers,
+      },
+    });
+
+    clearTimeout(timeout);
+
+    if (!response.ok) {
+      const error = await response.text().catch(() => 'Unknown error');
+      throw new Error(`GitHub API error: ${response.status} ${error}`);
+    }
+
+    return response.json();
+  } catch (err) {
+    clearTimeout(timeout);
+    if (err.name === 'AbortError') {
+      throw new Error('Request timeout - GitHub API took too long');
+    }
+    throw err;
+  }
 }
 
-async function findRunId(novelUrl, startChapter, endChapter) {
+async function findRunId() {
   // Wait a moment for the run to appear
-  await new Promise(r => setTimeout(r, 3000));
+  await new Promise(r => setTimeout(r, 1500));
 
-  const runs = await githubRequest(
-    `${GITHUB_API}/repos/${OWNER}/${REPO}/actions/runs?workflow_id=${WORKFLOW_FILE}&per_page=10`
-  );
+  try {
+    const runs = await githubRequest(
+      `${GITHUB_API}/repos/${OWNER}/${REPO}/actions/runs?workflow_id=${WORKFLOW_FILE}&per_page=10`
+    );
 
-  // Find the matching run by checking inputs
-  for (const run of runs.workflow_runs) {
-    if (run.run_started_at && new Date(run.run_started_at) > new Date(Date.now() - 60000)) {
-      // This is a recent run, likely ours
-      return run.id;
+    // Return the most recent run as fallback
+    if (runs.workflow_runs.length > 0) {
+      return runs.workflow_runs[0].id;
     }
-  }
-
-  // Return the most recent run as fallback
-  if (runs.workflow_runs.length > 0) {
-    return runs.workflow_runs[0].id;
+  } catch (err) {
+    console.warn('Could not fetch run ID:', err.message);
   }
 
   return null;
@@ -85,11 +87,6 @@ export async function handler(event) {
     return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method not allowed' }) };
   }
 
-  // Verify token - disabled for public access
-  // if (!verifyToken(event)) {
-  //   return { statusCode: 403, headers, body: JSON.stringify({ error: 'Invalid token' }) };
-  // }
-
   try {
     const body = JSON.parse(event.body || '{}');
     const { novel_url, start_chapter = '1', end_chapter = '', mode = 'fast' } = body;
@@ -104,7 +101,7 @@ export async function handler(event) {
     }
 
     // Trigger workflow
-    const dispatchResponse = await githubRequest(
+    await githubRequest(
       `${GITHUB_API}/repos/${OWNER}/${REPO}/actions/workflows/${WORKFLOW_FILE}/dispatches`,
       {
         method: 'POST',
@@ -121,13 +118,18 @@ export async function handler(event) {
     );
 
     // Find the run ID
-    const runId = await findRunId(novelUrl, startChapter, endChapter);
+    const runId = await findRunId();
 
     if (!runId) {
       return {
-        statusCode: 500,
+        statusCode: 202,
         headers,
-        body: JSON.stringify({ error: 'Failed to find workflow run' }),
+        body: JSON.stringify({
+          success: true,
+          run_id: null,
+          message: 'Workflow dispatched. Check GitHub Actions for run ID.',
+          status_url: `/.netlify/functions/progress?run_id=pending`,
+        }),
       };
     }
 

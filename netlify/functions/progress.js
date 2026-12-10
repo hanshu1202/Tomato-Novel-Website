@@ -8,37 +8,46 @@ const GITHUB_API = 'https://api.github.com';
 const OWNER = process.env.GITHUB_REPO_OWNER || 'hanshu1202';
 const REPO = process.env.GITHUB_REPO_NAME || 'Tomato-Novel-Downloader';
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
-const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || '';
 
 // In-memory store (shared with trigger.js in same deployment)
 const runStore = new Map();
 
-function verifyToken(event) {
-  const authHeader = event.headers.authorization || event.headers.Authorization || '';
-  const webhookSecret = event.headers['x-webhook-secret'] || event.headers['X-Webhook-Secret'] || '';
-
-  const bearerToken = authHeader.replace('Bearer ', '');
-  return (bearerToken === WEBHOOK_SECRET) || (webhookSecret === WEBHOOK_SECRET);
-}
-
 async function githubRequest(url, options = {}) {
-  const response = await fetch(url, {
-    ...options,
-    headers: {
-      'Accept': 'application/vnd.github+json',
-      'Authorization': `Bearer ${GITHUB_TOKEN}`,
-      'X-GitHub-Api-Version': '2022-11-28',
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-  if (!response.ok) {
-    const error = await response.text();
-    throw new Error(`GitHub API error: ${response.status} ${error}`);
+  if (!GITHUB_TOKEN) {
+    throw new Error('GITHUB_TOKEN not configured in Netlify environment variables');
   }
 
-  return response.json();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+
+  try {
+    const response = await fetch(url, {
+      ...options,
+      signal: controller.signal,
+      headers: {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': `Bearer ${GITHUB_TOKEN}`,
+        'X-GitHub-Api-Version': '2022-11-28',
+        'Content-Type': 'application/json',
+        ...options.headers,
+      },
+    });
+
+    clearTimeout(timeout);
+
+    if (!response.ok) {
+      const error = await response.text().catch(() => 'Unknown error');
+      throw new Error(`GitHub API error: ${response.status} ${error}`);
+    }
+
+    return response.json();
+  } catch (err) {
+    clearTimeout(timeout);
+    if (err.name === 'AbortError') {
+      throw new Error('Request timeout - GitHub API took too long');
+    }
+    throw err;
+  }
 }
 
 export async function handler(event) {
@@ -56,14 +65,22 @@ export async function handler(event) {
     return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method not allowed' }) };
   }
 
-  // Verify token (optional for progress - can be public)
-  // if (!verifyToken(event)) {
-  //   return { statusCode: 403, headers, body: JSON.stringify({ error: 'Invalid token' }) };
-  // }
-
   const runId = event.queryStringParameters?.run_id;
   if (!runId) {
     return { statusCode: 400, headers, body: JSON.stringify({ error: 'Missing run_id parameter' }) };
+  }
+
+  if (runId === 'pending') {
+    return {
+      statusCode: 200,
+      headers,
+      body: JSON.stringify({
+        run_id: 'pending',
+        status: 'queued',
+        progress: 0,
+        message: 'Workflow dispatched. Check GitHub Actions for run ID.',
+      }),
+    };
   }
 
   try {
@@ -72,8 +89,6 @@ export async function handler(event) {
 
     let status = 'queued';
     let progress = 0;
-    let completedChapters = 0;
-    let totalChapters = 0;
     let releaseUrl = null;
     let releaseName = null;
 
@@ -84,9 +99,7 @@ export async function handler(event) {
         break;
       case 'in_progress':
         status = 'in_progress';
-        // Try to estimate progress from logs or job data
-        // For now, we'll use a simple heuristic
-        progress = 10; // Will be updated by frontend based on chapter info
+        progress = 10;
         break;
       case 'completed':
         if (run.conclusion === 'success') {
@@ -99,7 +112,6 @@ export async function handler(event) {
               `${GITHUB_API}/repos/${OWNER}/${REPO}/releases?per_page=20`
             );
 
-            // Look for release matching this run's chapter range
             const runData = runStore.get(runId.toString()) || {};
             const startCh = runData.startChapter || 1;
             const endCh = runData.endChapter || 'ALL';
@@ -129,8 +141,6 @@ export async function handler(event) {
       ...existingData,
       status,
       progress,
-      completedChapters,
-      totalChapters,
       releaseUrl,
       releaseName,
       githubStatus: run.status,
@@ -145,8 +155,6 @@ export async function handler(event) {
         run_id: runId,
         status,
         progress,
-        completed_chapters: completedChapters,
-        total_chapters: totalChapters,
         release_url: releaseUrl,
         release_name: releaseName,
         github_status: run.status,
